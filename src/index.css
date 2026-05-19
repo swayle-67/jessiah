@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: #FF0000;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #FF0000;
+  --color-background: #0A0A0A;
+  --color-surface: #0F0F0F;
+  --color-outline: #2A2A2A;
+  --color-muted: #808080;
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(15, 15, 15, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-outline);
+  }
+
+  .text-shadow-outline {
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+  }
+
+  /* Styling for the red brand name with black outline */
+  .brand-text {
+    @apply text-[var(--color-primary)] font-display font-black uppercase;
+    -webkit-text-stroke: 1px #000000;
+    paint-order: stroke fill;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+body {
+  @apply bg-background text-[#E0E0E0] font-body antialiased;
+}
